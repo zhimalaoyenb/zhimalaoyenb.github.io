@@ -3,93 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CMMC 编年史 · 选择一个时代开始游玩</title>
+<title>CMMC 编年史 · 版本时光机</title>
 <style>
   :root{
-    --bg:#0d1117; --card:#161b22; --line:#2a3139; --text:#e6edf3;
-    --muted:#8b949e; --accent:#3fb950; --accent2:#58a6ff;
+    --bg:#080a12; --bg2:#0e111c; --card:#141827; --card-h:#191e30;
+    --line:#252a3d; --line-soft:#1c2133; --text:#eef1f9; --muted:#878ea8;
+    --muted2:#5d6480; --accent:#7c6cff; --accent2:#4d9fff;
+    --glow:rgba(124,108,255,.35); --o1:#ff9a3d; --o2:#f0453b;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-  a{color:inherit;text-decoration:none}
-  .hero{max-width:900px;margin:0 auto;padding:64px 22px 26px;text-align:center}
-  .badge{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--accent);
-    border:1px solid #2b4a33;background:#12261a;padding:5px 14px;border-radius:30px;margin-bottom:20px}
-  h1{font-size:38px;margin:0 0 12px;letter-spacing:1px}
-  .lead{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto}
-  .actions{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:10px;
-    font-size:15px;font-weight:600;transition:transform .12s,box-shadow .12s}
-  .btn-primary{background:var(--accent);color:#06130a;box-shadow:0 4px 18px #3fb95033}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px #3fb95055}
-  .btn-ghost{border:1px solid var(--line);color:var(--text);background:#161b22}
-  .btn-ghost:hover{border-color:var(--accent2)}
-  .btn-official{background:linear-gradient(135deg,#ff8a3d,#f0453b);color:#fff;
-    font-size:17px;padding:15px 32px;box-shadow:0 4px 20px #f0453b55}
-  .btn-official:hover{transform:translateY(-2px);box-shadow:0 6px 28px #f0453b88}
-  .tip{color:var(--muted);font-size:12px;margin-top:14px}
-  .tip a{color:var(--accent2)}
-  .wrap{max-width:820px;margin:0 auto;padding:20px 22px 80px}
-  .stat{display:flex;justify-content:space-between;align-items:center;color:var(--muted);
-    font-size:13px;padding:14px 4px 18px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap;gap:8px}
-  .timeline{position:relative;padding-left:30px}
-  .timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
-    background:linear-gradient(var(--accent),var(--line))}
-  .node{position:relative;margin-bottom:18px}
-  .node:before{content:"";position:absolute;left:-27px;top:24px;width:12px;height:12px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--line)}
-  .node.latest:before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px #3fb9522a}
-  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
-    padding:18px 20px;transition:border-color .15s,transform .15s}
-  .card:hover{border-color:var(--accent);transform:translateX(3px)}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .date{font-size:17px;font-weight:600}
-  .ver{font-size:12px;color:var(--muted);margin-top:5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
-  .right{display:flex;align-items:center;gap:10px}
-  .pill{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap}
-  .pill-new{background:#12261a;color:var(--accent);border:1px solid #2b4a33}
-  .pill-old{background:#1c2128;color:var(--muted);border:1px solid var(--line)}
-  .main{flex:1;min-width:200px;color:inherit}
-  .main:hover .date{color:var(--accent2)}
-  .down{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;
-    color:var(--accent2);white-space:nowrap;transition:border-color .15s,background .15s}
-  .down:hover{border-color:var(--accent2);background:#1c2128}
-  .play{font-size:13px;color:var(--accent2);white-space:nowrap}
-  .play:hover{text-decoration:underline}
-  .state{text-align:center;color:var(--muted);padding:70px 0;font-size:15px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    -webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;top:-22%;left:50%;transform:translateX(-50%);
+    width:980px;height:980px;pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(124,108,255,.16) 0%,rgba(77,159,255,.07) 38%,transparent 68%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 62%);
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 62%);
+  }
+  .layer{position:relative;z-index:1}
+
+  /* 顶部导航 */
+  header{max-width:1080px;margin:0 auto;padding:26px 28px;display:flex;
+    align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;font-size:13px;
+    letter-spacing:3px;color:var(--muted);font-weight:600}
+  .brand .dot{width:9px;height:9px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 0 14px var(--glow)}
+  .ghlink{font-size:12px;color:var(--muted2);letter-spacing:.5px;transition:color .2s;text-decoration:none}
+  .ghlink:hover{color:var(--text)}
+
+  /* Hero */
+  .hero{max-width:900px;margin:0 auto;padding:56px 28px 30px;text-align:center}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:3px;
+    color:#b9b2ff;border:1px solid #35305e;background:rgba(124,108,255,.09);
+    padding:7px 18px;border-radius:40px;margin-bottom:26px}
+  .kicker span{width:6px;height:6px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 10px var(--accent)}
+  h1{font-size:clamp(36px,6vw,56px);line-height:1.15;letter-spacing:-1px;font-weight:750;
+    background:linear-gradient(180deg,#fff 25%,#a9b0cc 120%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+  .lead{color:var(--muted);font-size:16px;max-width:540px;margin:0 auto;line-height:1.75}
+  .actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 28px;border-radius:12px;
+    font-size:15px;font-weight:650;transition:transform .18s,box-shadow .18s,border-color .18s;
+    cursor:pointer;white-space:nowrap;text-decoration:none}
+  .btn-official{background:linear-gradient(135deg,var(--o1),var(--o2));color:#fff;
+    font-size:16px;padding:16px 34px;box-shadow:0 8px 30px rgba(240,69,59,.32)}
+  .btn-official:hover{transform:translateY(-3px);box-shadow:0 12px 38px rgba(240,69,59,.5)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.025)}
+  .btn-ghost:hover{border-color:#4a5170;background:rgba(255,255,255,.05);transform:translateY(-2px)}
+  .hint{color:var(--muted2);font-size:12px;margin-top:18px}
+
+  /* 主体 */
+  main{max-width:880px;margin:0 auto;padding:26px 28px 90px}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:0 2px 18px;margin-bottom:30px;border-bottom:1px solid var(--line-soft)}
+  .bar .count{font-size:14px;color:var(--muted)}
+  .bar .count b{color:var(--text);font-weight:650}
+  .bar .checked{font-size:12px;color:var(--muted2)}
+
+  .timeline{position:relative;padding-left:38px}
+  .timeline::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(180deg,var(--accent),rgba(124,108,255,.15) 55%,transparent)}
+  .node{position:relative;margin-bottom:16px}
+  .node::before{content:"";position:absolute;left:-32px;top:26px;width:12px;height:12px;
+    border-radius:50%;background:var(--bg);border:2px solid #3a3f57;z-index:2;transition:all .2s}
+  .node.latest::before{border-color:var(--accent);background:var(--accent);
+    box-shadow:0 0 0 5px rgba(124,108,255,.16),0 0 16px var(--accent)}
+
+  .card{position:relative;background:var(--card);border:1px solid var(--line-soft);
+    border-radius:16px;padding:20px 24px;transition:border-color .22s,transform .22s,background .22s;
+    overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));opacity:0;transition:opacity .22s}
+  .card:hover{border-color:#343a55;background:var(--card-h);transform:translateX(4px)}
+  .card:hover::before{opacity:1}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .main{flex:1;min-width:210px;color:inherit;text-decoration:none}
+  .date{font-size:18px;font-weight:650;letter-spacing:.2px;transition:color .2s}
+  .main:hover .date{color:#b9b2ff}
+  .ver{font-size:12px;color:var(--muted2);margin-top:7px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+  .right{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .pill{font-size:11px;padding:5px 12px;border-radius:30px;white-space:nowrap;font-weight:600}
+  .pill-new{background:rgba(124,108,255,.14);color:#b9b2ff;border:1px solid #3b3566}
+  .pill-old{background:rgba(255,255,255,.03);color:var(--muted);border:1px solid var(--line)}
+  .down,.play{font-size:12px;padding:7px 14px;border-radius:9px;white-space:nowrap;
+    transition:all .18s;text-decoration:none}
+  .down{border:1px solid var(--line);color:var(--muted)}
+  .down:hover{border-color:var(--accent2);color:var(--accent2);background:rgba(77,159,255,.07)}
+  .play{border:1px solid #3b3566;color:#b9b2ff;background:rgba(124,108,255,.1)}
+  .play:hover{background:rgba(124,108,255,.2);border-color:var(--accent)}
+
+  .state{text-align:center;color:var(--muted);padding:80px 0;font-size:15px}
   .state a{color:var(--accent2)}
-  .foot{text-align:center;color:#6e7681;font-size:12px;margin-top:44px;line-height:1.9}
+  footer{text-align:center;color:var(--muted2);font-size:12px;line-height:2;
+    max-width:880px;margin:0 auto;padding:0 28px 50px}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--accent2)}
+
+  @media(max-width:560px){
+    .hero{padding-top:36px}
+    .card{padding:17px 18px}
+    .right{gap:8px}
+    .timeline{padding-left:30px}
+    .node::before{left:-24px}
+  }
 </style>
 </head>
 <body>
+<div class="layer">
+  <header>
+    <div class="brand"><span class="dot"></span>CMMC · CHRONICLE</div>
+    <a class="ghlink" href="https://github.com/zhimalaoyenb/cmmc-archive" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
 
-<div class="hero">
-  <div class="badge">C M M C · C H R O N I C L E</div>
-  <h1>CMMC 编年史</h1>
-  <p class="lead">每一次更新都被完整保存。选择一个时代，回到那时的版本开始游玩。</p>
-  <div class="actions">
-    <a class="btn btn-official" id="btnOfficial" href="https://a1c43594f001fb2e0.app.workbuddy.host/?sharecode=V35FVSO5YR" target="_blank" rel="noopener">▶ 直接游玩最新版（官方）</a>
-  </div>
-  <div class="tip">上方按钮直达官方在线版，加载更流畅；下方编年史可回看每个历史版本。</div>
-  <div class="actions" style="margin-top:18px">
-    <a class="btn btn-primary" id="btnLatest" href="/cmmc-archive/">进入最新版本 →</a>
-    <a class="btn btn-ghost" href="/cmmc-archive/">查看完整归档</a>
-  </div>
-</div>
+  <section class="hero">
+    <div class="kicker"><span></span>版本时光机</div>
+    <h1>CMMC 编年史</h1>
+    <p class="lead">每一次更新都被完整保存。选择一个时代，回到那时的版本，见证它一路走来的模样。</p>
+    <div class="actions">
+      <a class="btn btn-official" href="https://a1c43594f001fb2e0.app.workbuddy.host/?sharecode=V35FVSO5YR" target="_blank" rel="noopener">▶ 直接游玩最新版</a>
+      <a class="btn btn-ghost" href="/cmmc-archive/">浏览完整归档 →</a>
+    </div>
+    <div class="hint">上方直达官方在线版，加载更流畅；下方编年史可回看并下载每个历史版本</div>
+  </section>
 
-<div class="wrap">
-  <div class="stat">
-    <span id="statLeft">正在读取编年史…</span>
-    <span id="statRight"></span>
-  </div>
-  <div class="timeline" id="timeline">
-    <div class="state">加载中…</div>
-  </div>
-  <div class="foot">
-    系统自动检测源码更新，仅在内容变化时记录新版本。<br>
-    历史版本由归档站点承载 · <a href="https://github.com/zhimalaoyenb/cmmc-archive" style="color:var(--accent2)">cmmc-archive</a>
-  </div>
+  <main>
+    <div class="bar">
+      <div class="count" id="statLeft">正在读取编年史…</div>
+      <div class="checked" id="statRight"></div>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="state">加载中…</div>
+    </div>
+  </main>
+
+  <footer>
+    系统自动检测源码更新，仅在内容发生变化时记录新版本。<br>
+    历史版本由归档站点承载 · <a href="https://github.com/zhimalaoyenb/cmmc-archive" target="_blank" rel="noopener">cmmc-archive</a>
+  </footer>
 </div>
 
 <script>
@@ -107,23 +172,20 @@ fetch(MANIFEST,{cache:'no-cache'})
   .then(data=>{
     const vs = data.versions || [];
     const tl = document.getElementById('timeline');
-    document.getElementById('statLeft').textContent = '共 '+vs.length+' 个时代';
+    document.getElementById('statLeft').innerHTML = '共 <b>'+vs.length+'</b> 个时代被记录';
     if(data.last_checked_at){
-      document.getElementById('statRight').textContent = '最后检测：'+fmtTime(data.last_checked_at);
+      document.getElementById('statRight').textContent = '最近检测 · '+fmtTime(data.last_checked_at);
     }
     if(!vs.length){
       tl.innerHTML = '<div class="state">编年史还是空白。<br>系统正在等待第一次源码更新被记录，稍后再来看看。</div>';
       return;
     }
-    // 最新版本按钮直达
-    document.getElementById('btnLatest').href = ARCHIVE_BASE + vs[0].play_url;
-
     tl.innerHTML = vs.map((v,i)=>{
       const latest = i===0;
       const pill = latest
         ? '<span class="pill pill-new">最新时代</span>'
         : '<span class="pill pill-old">第 '+(vs.length-i)+' 期</span>';
-      var srcPath = v.path || (v.play_url + 'index.html');
+      const srcPath = v.path || (v.play_url + 'index.html');
       return '<div class="node'+(latest?' latest':'')+'">'+
         '<div class="card">'+
           '<div class="row">'+
