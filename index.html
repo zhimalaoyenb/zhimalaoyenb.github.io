@@ -50,7 +50,13 @@
   .pill{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap}
   .pill-new{background:#12261a;color:var(--accent);border:1px solid #2b4a33}
   .pill-old{background:#1c2128;color:var(--muted);border:1px solid var(--line)}
+  .main{flex:1;min-width:200px;color:inherit}
+  .main:hover .date{color:var(--accent2)}
+  .down{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:8px;
+    color:var(--accent2);white-space:nowrap;transition:border-color .15s,background .15s}
+  .down:hover{border-color:var(--accent2);background:#1c2128}
   .play{font-size:13px;color:var(--accent2);white-space:nowrap}
+  .play:hover{text-decoration:underline}
   .state{text-align:center;color:var(--muted);padding:70px 0;font-size:15px}
   .state a{color:var(--accent2)}
   .foot{text-align:center;color:#6e7681;font-size:12px;margin-top:44px;line-height:1.9}
@@ -117,16 +123,20 @@ fetch(MANIFEST,{cache:'no-cache'})
       const pill = latest
         ? '<span class="pill pill-new">最新时代</span>'
         : '<span class="pill pill-old">第 '+(vs.length-i)+' 期</span>';
+      var srcPath = v.path || (v.play_url + 'index.html');
       return '<div class="node'+(latest?' latest':'')+'">'+
-        '<a class="card" href="'+ARCHIVE_BASE+v.play_url+'">'+
+        '<div class="card">'+
           '<div class="row">'+
-            '<div>'+
+            '<a class="main" href="'+ARCHIVE_BASE+v.play_url+'">'+
               '<div class="date">'+fmtTime(v.timestamp)+'</div>'+
               '<div class="ver">'+v.id+' · '+fmtSize(v.size)+' · '+v.sha256.slice(0,12)+'</div>'+
+            '</a>'+
+            '<div class="right">'+pill+
+              '<a class="down" href="'+ARCHIVE_BASE+srcPath+'" download="CMMC-'+v.id+'.html" title="下载该版本的完整 HTML 源码">↓ 源码</a>'+
+              '<a class="play" href="'+ARCHIVE_BASE+v.play_url+'">游玩 →</a>'+
             '</div>'+
-            '<div class="right">'+pill+'<span class="play">开始游玩 →</span></div>'+
           '</div>'+
-        '</a></div>';
+        '</div></div>';
     }).join('');
   })
   .catch(e=>{
